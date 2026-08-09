@@ -1,0 +1,31 @@
+class Solution(object):
+
+    def findMissingAndRepeatedValues(self, grid):
+        """
+
+        :type grid: List[List[int]]
+
+        :rtype: List[int]
+
+        """
+        n = len(grid)
+        seen = set() // Using set gives less lookup time advantage
+        repeated = -1
+
+        # Step 1: Find the repeated number
+        for i in range(n):
+            for j in range(n):
+                val = grid[i][j]
+                if val in seen:
+                    repeated = val
+                else:
+                    seen.add(val)
+
+        # Step 2: Find the missing number in range [1, n^2]
+        missing = -1
+        for num in range(1, n * n + 1):  # Correct boundary: 1 to n^2 inclusive
+            if num not in seen:
+                missing = num
+                break
+
+        return [repeated, missing]

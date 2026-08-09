@@ -1,0 +1,19 @@
+class Solution(object):
+    def findMissingAndRepeatedValues(self, grid):
+        """
+        :type grid: List[List[int]]
+        :rtype: List[int]
+        """
+        n = len(grid[0])
+        has = []
+        ans = []
+        for i in range(n):
+            for j in range(n):
+                if grid[i][j] in has:
+                    ans.append(grid[i][j])
+                else:
+                    has.append(grid[i][j])
+        for i in range(1, n*n+1):
+            if i not in has:
+                ans.append(i)
+                return ans
